@@ -14,11 +14,13 @@ export default async function ProjectLayout({
   const { id } = resolvedParams
 
   // Verify access to project
-  const { data: project, error } = await supabase
+  const { data, error } = await supabase
     .from('projects')
     .select('*')
     .eq('id', id)
     .single()
+
+  const project = data as any
 
   if (error || !project) {
     notFound()

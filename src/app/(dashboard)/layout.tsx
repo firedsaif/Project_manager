@@ -15,10 +15,12 @@ export default async function DashboardLayout({
   }
 
   // Fetch projects user is part of for the sidebar
-  const { data: projects } = await supabase
+  const { data } = await supabase
     .from('projects')
     .select('id, name')
     .order('created_at', { ascending: false })
+
+  const projects = (data || []) as { id: string, name: string }[]
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row bg-zinc-50 dark:bg-zinc-950">

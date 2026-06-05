@@ -25,17 +25,20 @@ export default async function ProjectBoardPage({
     .order('position', { ascending: true })
 
   // Fetch project owner
-  const { data: project } = await supabase
+  const { data: projectData } = await supabase
     .from('projects')
     .select('owner_id, profiles!projects_owner_id_fkey(id, email, full_name, avatar_url)')
     .eq('id', id)
     .single()
 
   // Fetch project members
-  const { data: projectMembers } = await supabase
+  const { data: projectMembersData } = await supabase
     .from('project_members')
     .select('profiles!inner(id, email, full_name, avatar_url)')
     .eq('project_id', id)
+
+  const project = projectData as any
+  const projectMembers = projectMembersData as any
 
   // Deduplicate and format members
   const membersMap = new Map()
