@@ -122,7 +122,7 @@ export default function KanbanBoard({ projectId, initialData, members }: { proje
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
-        <Select value={urgencyFilter} onValueChange={setUrgencyFilter}>
+        <Select value={urgencyFilter} onValueChange={(val) => setUrgencyFilter(val || '')}>
           <SelectTrigger className="w-[150px]">
             <SelectValue placeholder="All Urgencies" />
           </SelectTrigger>
@@ -134,7 +134,7 @@ export default function KanbanBoard({ projectId, initialData, members }: { proje
             <SelectItem value="critical">Critical</SelectItem>
           </SelectContent>
         </Select>
-        <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
+        <Select value={assigneeFilter} onValueChange={(val) => setAssigneeFilter(val || '')}>
           <SelectTrigger className="w-[180px]">
             <SelectValue placeholder="All Assignees" />
           </SelectTrigger>

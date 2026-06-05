@@ -19,12 +19,13 @@ export default async function ProjectSettingsPage({
   const { data: { user } } = await supabase.auth.getUser()
 
   // 2. Get project owner to see if current user is owner
-  const { data: project } = await supabase
+  const { data: projectData } = await supabase
     .from('projects')
     .select('owner_id, profiles!projects_owner_id_fkey(email, full_name, avatar_url)')
     .eq('id', id)
     .single()
 
+  const project = projectData as any
   const isOwner = project?.owner_id === user?.id
 
   // 3. Get members

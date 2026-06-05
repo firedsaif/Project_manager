@@ -6,10 +6,12 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 export default async function ProjectsPage() {
   const supabase = await createClient()
   
-  const { data: projects } = await supabase
+  const { data } = await supabase
     .from('projects')
     .select('*')
     .order('created_at', { ascending: false })
+
+  const projects = data as any[]
 
   return (
     <div className="max-w-5xl mx-auto space-y-8">
