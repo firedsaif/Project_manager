@@ -30,7 +30,7 @@ export default function KanbanColumn({
 
   return (
     <>
-      <Card className="flex h-full flex-col bg-zinc-50/50 dark:bg-zinc-900/30 backdrop-blur-xl border border-zinc-200/50 dark:border-zinc-800/50 shadow-sm transition-all duration-300">
+      <Card className="flex h-full flex-col bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/50 dark:border-zinc-800/50 shadow-sm">
         <CardHeader className="p-3 py-4 flex flex-row items-center justify-between" {...dragHandleProps}>
           <CardTitle className="text-sm font-semibold tracking-tight flex items-center gap-2">
             {column.name}
